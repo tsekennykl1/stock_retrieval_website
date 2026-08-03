@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     try {
       // Fetch stock data from the API
-      const response = await fetch(`https://z35lnmmzgi.execute-api.ap-east-1.amazonaws.com/prod/stock?stocks=${stockCodes}`);
+      const response = await fetch(`https://z35lnmmzgi.execute-api.ap-east-1.amazonaws.com/prod/stocks?stocks=${stockCodes}`);
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
@@ -51,10 +51,12 @@ document.addEventListener('DOMContentLoaded', () => {
           row.innerHTML = `
             <td>${symbol}</td>
             <td>${stock.shortName_en || 'N/A'}</td>
+            <td>${stock.dataTime}</td>
+            <td>${stock.close}</td>
             <td>${stock.high}</td>
             <td>${stock.low}</td>
             <td>${stock.open}</td>
-            <td>${stock.close}</td>
+            <td>${stock.previousClose}</td>
             <td>${stock.volume}</td>
           `;
         }
