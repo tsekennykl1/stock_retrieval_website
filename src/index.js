@@ -51,8 +51,8 @@ document.addEventListener('DOMContentLoaded', () => {
           row.innerHTML = `
             <td>${symbol}</td>
             <td>${stock.shortName_en || 'N/A'}</td>
-            <td>${stock.dataTime}</td>
-            <td>${stock.close}</td>
+            <td>${stock.datatime}</td>
+            <td>${stock.price}</td>
             <td>${stock.high}</td>
             <td>${stock.low}</td>
             <td>${stock.open}</td>
